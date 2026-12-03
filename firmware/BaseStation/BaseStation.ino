@@ -929,6 +929,16 @@ void processCard() {
         processMasterCard(pageData);
     } else {
         setModeIfAllowed(MODE_ACTIVE);
+
+        uint16_t cardNum = pageData[0];
+        cardNum <<= 8;
+        cardNum |= pageData[1];
+
+        // Check that this is indeed a Sportiduino participant card (version between 4 and 30)
+        if (cardNum == 0 || pageData[2] != 0 || pageData[3] < 4 || 30 < pageData[3]) {
+            return;
+        }
+
         // Process a participant card
         switch(config.stationNumber) {
             case CLEAR_STATION_NUM:
@@ -938,9 +948,6 @@ void processCard() {
                 checkParticipantCard();
                 break;
             default:
-                uint16_t cardNum = pageData[0];
-                cardNum <<= 8;
-                cardNum |= pageData[1];
                 processParticipantCard(cardNum);
                 break;
         }
