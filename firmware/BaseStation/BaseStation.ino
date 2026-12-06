@@ -391,6 +391,8 @@ void wakeupIfNeed() {
             return;
         }
         if(t.unixtime >= alarmTimestamp) {
+            // Reset alarm timestamp to prevent wake-up after autosleep
+            alarmTimestamp = DEFAULT_ALARM_TIME;
             setModeIfAllowed(MODE_ACTIVE);
         }
     }
