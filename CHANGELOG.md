@@ -1,3 +1,22 @@
+## v3.11.1 - 2026-12-08
+
+- Fix spontaneous waking up after autosleep
+- Fix rewriting of Huichang cards or other Mifare Classic
+- Fix waking up by Sleep master card
+- Add PCB v3bm
+
+[All changes](https://github.com/sportiduino/sportiduino/compare/v3.11.0...v3.11.1)
+
+---
+
+- Исправлено спонтанное пробуждение после автоматического перехода в спящий режим
+- Исправлена перезапись чипов Huichang и других на базе Mifare Classic
+- Исправлено пробуждение по масетр-чипу сна
+- Добавлена плата v3bm
+
+[Все изменения](https://github.com/sportiduino/sportiduino/compare/v3.11.0...v3.11.1)
+
+
 ## v3.11.0 - 2025-04-24
 
 - Added write and read protection for NTAG 21x cards by 4 bytes password.
